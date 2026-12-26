@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "current_feature": "feat-001-api-skeleton",
+  "features": [
+    {
+      "id": "feat-001-api-skeleton",
+      "title": "FastAPI skeleton application",
+      "status": "done",
+      "acceptance": [
+        "Application starts without errors",
+        "GET /health endpoint returns 200",
+        "API documentation accessible at /docs"
+      ],
+      "implementation": ["app/main.py"],
+      "tests": ["tests/test_health.py"]
+    }
+  ]
+}
