@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "feat-001-api-skeleton",
+  "current_feature": "feat-002-status-endpoint",
   "features": [
     {
       "id": "feat-001-api-skeleton",
@@ -10,6 +10,18 @@
         "Application starts without errors",
         "GET /health endpoint returns 200",
         "API documentation accessible at /docs"
+      ],
+      "implementation": ["app/main.py"],
+      "tests": ["tests/test_health.py"]
+    },
+    {
+      "id": "feat-002-status-endpoint",
+      "title": "Service status endpoint",
+      "status": "in_progress",
+      "acceptance": [
+        "GET /status endpoint returns 200",
+        "Response includes status, service name, version, and features list",
+        "Endpoint is documented in OpenAPI schema"
       ],
       "implementation": ["app/main.py"],
       "tests": ["tests/test_health.py"]

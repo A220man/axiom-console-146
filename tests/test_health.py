@@ -21,3 +21,14 @@ def test_root_endpoint():
     data = response.json()
     assert data["status"] == "running"
     assert data["service"] == "axiom-console-146"
+
+def test_status_endpoint():
+    """Test that the status endpoint returns 200 with expected content."""
+    client = TestClient(app)
+    response = client.get("/status")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "ok"
+    assert data["service"] == "axiom-console-146"
+    assert data["version"] == "0.1.0"
+    assert "features" in data
