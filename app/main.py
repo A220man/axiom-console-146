@@ -25,3 +25,16 @@ async def root() -> JSONResponse:
         },
         status_code=200,
     )
+
+@app.get("/status", include_in_schema=False)
+async def status() -> JSONResponse:
+    """Service status endpoint returning detailed health and configuration."""
+    return JSONResponse(
+        content={
+            "status": "ok",
+            "service": "axiom-console-146",
+            "version": "0.1.0",
+            "features": ["health-check", "root-endpoint"],
+        },
+        status_code=200,
+    )
